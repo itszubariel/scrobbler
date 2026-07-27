@@ -157,7 +157,7 @@ export async function executeStatsScrobbles(interaction: any): Promise<void> {
       uploadToSupabase(
         buf,
         "stats-cache",
-        `scrobbles_${interaction.guildId}_${i}.png`,
+        `scrobbles_${interaction.guildId}_${i}_${Date.now()}.png`,
       ),
     ),
   );
