@@ -210,7 +210,7 @@ export async function executeStatsArtists(interaction: any): Promise<void> {
       uploadToSupabase(
         buf,
         "stats-cache",
-        `artists_${interaction.guildId}_${i}.png`,
+        `artists_${interaction.guildId}_${i}_${Date.now()}.png`,
       ),
     ),
   );
