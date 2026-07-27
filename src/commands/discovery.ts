@@ -310,7 +310,7 @@ export const discoveryCommand: Command = {
     let imageUrl = await uploadToSupabase(
       imageBuffer,
       "discovery-cache",
-      `${targetDiscordUser.id}_${period}.png`,
+      `${targetDiscordUser.id}_${period}_${Date.now()}.png`,
     );
 
     console.log("Upload result:", imageUrl);
