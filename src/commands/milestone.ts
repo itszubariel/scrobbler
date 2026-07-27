@@ -283,7 +283,7 @@ export const milestoneCommand: Command = {
     let imageUrl = await uploadToSupabase(
       imageBuffer,
       "milestone-cache",
-      `${targetDiscordUser.id}.png`,
+      `${targetDiscordUser.id}_${Date.now()}.png`,
     );
 
     console.log("Upload result:", imageUrl);
