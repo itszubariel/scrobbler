@@ -152,12 +152,13 @@ export async function executeWkAlbums(interaction: any): Promise<void> {
       ),
     ),
   );
+  const timestamp = Date.now();
   const urls = await Promise.all(
     buffers.map((buf, i) =>
       uploadToSupabase(
         buf,
         "wk-cache",
-        `${interaction.guildId}_album_${encodeURIComponent(canonicalAlbum)}_${i}.png`,
+        `${interaction.guildId}_album_${encodeURIComponent(canonicalAlbum)}_${i}_${timestamp}.png`,
       ),
     ),
   );
