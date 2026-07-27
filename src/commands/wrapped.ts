@@ -348,7 +348,8 @@ async function uploadToSupabase(
 ): Promise<string> {
   const supabaseUrl = process.env.SUPABASE_URL!;
   const serviceKey = process.env.SUPABASE_SERVICE_KEY!;
-  const filename = `${discordId}_${period}_${page}.png`;
+  const timestamp = Date.now();
+  const filename = `${discordId}_${period}_${page}_${timestamp}.png`;
   const uploadUrl = `${supabaseUrl}/storage/v1/object/wrapped-cache/${filename}`;
 
   const res = await fetch(uploadUrl, {
