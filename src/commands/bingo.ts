@@ -380,7 +380,7 @@ export const bingoCommand: Command = {
     let imageUrl = await uploadToSupabase(
       imageBuffer,
       "bingo-cache",
-      `${targetDiscordUser.id}_v2.png`,
+      `${targetDiscordUser.id}_v2_${Date.now()}.png`,
     );
 
     console.log("Upload result:", imageUrl);
