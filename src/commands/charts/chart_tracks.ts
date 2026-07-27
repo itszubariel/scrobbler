@@ -159,10 +159,11 @@ export async function executeTopTracks(interaction: any): Promise<void> {
   const buffer = await buildGridCanvas(items, cols, rows, count);
 
   // Upload to Supabase
+  const timestamp = Date.now();
   const imageUrl = await uploadToSupabase(
     buffer,
     "chart-cache",
-    `${targetDiscordUser.id}_tracks_${period}_${size}.png`,
+    `${targetDiscordUser.id}_tracks_${period}_${size}_${timestamp}.png`,
   );
 
   // Save to cache
