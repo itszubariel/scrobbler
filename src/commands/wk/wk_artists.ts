@@ -141,12 +141,13 @@ export async function executeWkArtists(interaction: any): Promise<void> {
       ),
     ),
   );
+  const timestamp = Date.now();
   const urls = await Promise.all(
     buffers.map((buf, i) =>
       uploadToSupabase(
         buf,
         "wk-cache",
-        `${interaction.guildId}_artist_${encodeURIComponent(canonicalName)}_${i}.png`,
+        `${interaction.guildId}_artist_${encodeURIComponent(canonicalName)}_${i}_${timestamp}.png`,
       ),
     ),
   );
