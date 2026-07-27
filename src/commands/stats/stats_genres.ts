@@ -240,7 +240,7 @@ export async function executeStatsGenres(interaction: any): Promise<void> {
       uploadToSupabase(
         buf,
         "stats-cache",
-        `genres_${interaction.guildId}_${i}.png`,
+        `genres_${interaction.guildId}_${i}_${Date.now()}.png`,
       ),
     ),
   );
