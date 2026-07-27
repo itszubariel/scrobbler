@@ -453,10 +453,11 @@ export const compatCommand: Command = {
     const imageBuffer = await buildCompatCanvas(scoreRows);
 
     // Upload to Supabase
+    const timestamp = Date.now();
     let imageUrl = await uploadToSupabase(
       imageBuffer,
       "compat-cache",
-      `${sortedId1}_${sortedId2}_overall.png`,
+      `${sortedId1}_${sortedId2}_overall_${timestamp}.png`,
     );
 
     console.log("Upload result:", imageUrl);
