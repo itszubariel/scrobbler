@@ -225,7 +225,7 @@ export async function executeChartServer(interaction: any): Promise<void> {
   const imageUrl = await uploadToSupabase(
     buffer,
     "chart-cache",
-    `${interaction.guildId}_${type}_${period}_${size}.png`,
+    `${interaction.guildId}_${type}_${period}_${size}_${Date.now()}.png`,
   );
 
   // Save to cache
