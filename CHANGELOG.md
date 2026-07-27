@@ -2,6 +2,13 @@
 
 All notable changes to scrobbler are documented here.
 
+## [1.4.2] : 2026-07-28
+
+### Fixes & Improvements
+- Fixed stale image issues in Discord by implementing cache busting for all canvas-generated images uploaded to Supabase Storage. All images now use a unique, timestamp-based filename.
+
+---
+
 ## [1.4.1] : 2026-07-17
 
 ### New Commands
