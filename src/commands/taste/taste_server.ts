@@ -129,7 +129,7 @@ export async function executeTasteServer(interaction: any): Promise<void> {
       uploadToSupabase(
         buf,
         "taste-cache",
-        `server_${interaction.guildId}_${period}_${i}.png`,
+        `server_${interaction.guildId}_${period}_${i}_${Date.now()}.png`,
       ),
     ),
   );
