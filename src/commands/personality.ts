@@ -394,7 +394,7 @@ export const personalityCommand: Command = {
     let imageUrl = await uploadToSupabase(
       imageBuffer,
       "personality-cache",
-      `${targetDiscordUser.id}.png`,
+      `${targetDiscordUser.id}_${Date.now()}.png`,
     );
 
     console.log("Upload result:", imageUrl);
