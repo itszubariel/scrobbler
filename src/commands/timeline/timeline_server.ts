@@ -121,7 +121,7 @@ export const timelineServerCommand = {
       `Total scrobbles per month — last ${months} months • ${linkedMembers.length} members`,
     );
 
-    const imageUrl = await uploadToSupabase(buffer, "timeline-cache", `server_${guildId}_${months}.png`);
+    const imageUrl = await uploadToSupabase(buffer, "timeline-cache", `server_${guildId}_${months}_${Date.now()}.png`);
     await setCache(cacheKey, { imageUrl }, 60);
 
     const container = buildContainer(imageUrl, interaction.guild.name, months);
