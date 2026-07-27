@@ -116,7 +116,7 @@ export const timelineArtistsCommand = {
       `Unique artists per month — last ${months} months`,
     );
 
-    const imageUrl = await uploadToSupabase(buffer, "timeline-cache", `${targetDiscordUser.id}_artists_${months}.png`);
+    const imageUrl = await uploadToSupabase(buffer, "timeline-cache", `${targetDiscordUser.id}_artists_${months}_${Date.now()}.png`);
     await setCache(cacheKey, { imageUrl }, 60);
 
     const container = buildContainer(imageUrl, lfmUsername, months);
