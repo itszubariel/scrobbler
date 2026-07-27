@@ -182,7 +182,7 @@ export async function executeTopArtists(interaction: any): Promise<void> {
   const imageUrl = await uploadToSupabase(
     buffer,
     "chart-cache",
-    `${targetDiscordUser.id}_artists_${period}_${size}.png`,
+    `${targetDiscordUser.id}_artists_${period}_${size}_${Date.now()}.png`,
   );
 
   // Save to cache
