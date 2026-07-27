@@ -123,12 +123,13 @@ export async function executeTasteUser(interaction: any): Promise<void> {
       buildTasteCanvas(allGenres, title, periodLabel, i),
     ),
   );
+  const timestamp = Date.now();
   const urls = await Promise.all(
     buffers.map((buf, i) =>
       uploadToSupabase(
         buf,
         "taste-cache",
-        `${targetDiscordUser.id}_${period}_${i}.png`,
+        `${targetDiscordUser.id}_${period}_${i}_${timestamp}.png`,
       ),
     ),
   );
