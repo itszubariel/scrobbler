@@ -159,12 +159,13 @@ export async function executeWkGenres(interaction: any): Promise<void> {
       ),
     ),
   );
+  const timestamp = Date.now();
   const urls = await Promise.all(
     buffers.map((buf, i) =>
       uploadToSupabase(
         buf,
         "wk-cache",
-        `${interaction.guildId}_genre_${encodeURIComponent(genreInput!)}_${i}.png`,
+        `${interaction.guildId}_genre_${encodeURIComponent(genreInput!)}_${i}_${timestamp}.png`,
       ),
     ),
   );
