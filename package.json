@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "tsx src/index.ts",
     "start": "tsx server/server.ts",
-    "id": "tsx src/id.ts"
+    "id": "tsx src/id.ts",
+    "postinstall": "prisma generate"
   },
   "keywords": [],
   "author": "",
