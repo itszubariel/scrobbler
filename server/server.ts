@@ -18,7 +18,7 @@ import type {
 } from "./healthChecks.js";
 
 // Allowed CORS origins
-const ALLOWED_ORIGINS = ["https://scrobbler.netlify.app"];
+const ALLOWED_ORIGINS = ["https://scrobbler.is-a.bot"];
 
 function isAllowedOrigin(origin: string | undefined): boolean {
   if (!origin) return false;

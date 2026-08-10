@@ -62,10 +62,10 @@ scrobbler connects your Last.fm account to Discord. Once linked, you can see wha
 
 ## Add to your server
 
-> [Invite scrobbler now](https://discord.com/oauth2/authorize?client_id=1493297305275863120&permissions=2147600384&integration_type=0&scope=bot+applications.commands)
+> [Invite scrobbler now](https://scrobbler.is-a.bot/invite)
 
-**Website:** [scrobbler.netlify.app](https://scrobbler.netlify.app)  
-**Dashboard:** [scrobbler-dashboard.netlify.app](https://scrobbler-dashboard.netlify.app)
+**Website:** [scrobbler.is-a.bot](https://scrobbler.is-a.bot)  
+**Dashboard:** [app.scrobbler.is-a.bot](https://app.scrobbler.is-a.bot)
 
 ---
 

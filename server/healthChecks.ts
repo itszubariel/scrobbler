@@ -51,7 +51,7 @@ function makeTimeout(): Promise<{
 export async function checkWebsite(): Promise<CheckResult> {
   const start = Date.now();
 
-  const probe = fetch("https://scrobbler.netlify.app", { method: "GET" })
+  const probe = fetch("https://scrobbler.is-a.bot", { method: "GET" })
     .then((res) => {
       const responseTime = Date.now() - start;
       const is2xx = res.status >= 200 && res.status < 300;
