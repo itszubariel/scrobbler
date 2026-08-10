@@ -1,5 +1,4 @@
-# scrobbler 
-(currently offline)
+# scrobbler
 
 A Discord bot that brings your Last.fm listening history to life. Track what you're playing, compare taste with friends, generate charts, and explore your music identity, all inside Discord.
 
