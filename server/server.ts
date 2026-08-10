@@ -46,10 +46,16 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 // Mount status router
 app.use("/api/status", createStatusRouter(prisma, client));
 
-// Root route
-app.get("/", (_req: Request, res: Response) => {
+// Root route (API status)
+app.get("/api", (_req: Request, res: Response) => {
   res.json({ status: "ok", name: "scrobbler api", version: "1.3.0" });
 });
+
+// Serve static files from the 'public' directory
+import path from "path";
+import { fileURLToPath } from "url";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+app.use(express.static(path.join(__dirname, "../public")));
 
 // Start server
 const PORT = parseInt(process.env.PORT ?? "3001", 10);
