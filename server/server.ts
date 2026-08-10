@@ -54,13 +54,8 @@ app.get("/", (_req: Request, res: Response) => {
 // Start server
 const PORT = parseInt(process.env.PORT ?? "3001", 10);
 
-console.log("[DEBUG] Server file loaded");
-console.log("[DEBUG] DATABASE_URL present:", !!process.env.DATABASE_URL);
-console.log("[DEBUG] DISCORD_TOKEN present:", !!process.env.DISCORD_TOKEN);
-
 app.listen(PORT, () => {
   console.log(`[server] listening on port ${PORT}`);
-  console.log("[DEBUG] Starting scheduler");
   startScheduler(prisma, client);
 });
 
