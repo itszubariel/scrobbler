@@ -67,7 +67,8 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 });
 
 app.use(express.static(path.join(__dirname, "../public"), {
-  extensions: ['html']
+  extensions: ['html'],
+  dotfiles: 'allow'
 }));
 
 // Start server
