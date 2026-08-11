@@ -55,6 +55,17 @@ app.get("/api", (_req: Request, res: Response) => {
 import path from "path";
 import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Redirect requests ending in .html to clean URL
+app.use((req: Request, res: Response, next: NextFunction) => {
+  if (req.path.endsWith('.html')) {
+    const cleanPath = req.path.slice(0, -5);
+    res.redirect(301, cleanPath);
+    return;
+  }
+  next();
+});
+
 app.use(express.static(path.join(__dirname, "../public"), {
   extensions: ['html']
 }));
