@@ -10,3 +10,4 @@ publish = "public"
   from = "https://scrobbler.netlify.app/*"
   to   = "https://scrobbler.is-a.bot/:splat"
   status = 301
+  force = true
