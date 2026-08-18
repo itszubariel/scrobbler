@@ -2,6 +2,13 @@
 
 All notable changes to scrobbler are documented here.
 
+## [1.4.3] : 2026-08-18
+
+### Fixes & Improvements
+- Fixed `/wrapped` cover card always showing all-time scrobble count regardless of selected time period. The cover card now displays period-specific scrobble totals (e.g. last 7 days, last month) instead of always using the all-time count from `user.getinfo`.
+
+---
+
 ## [1.4.2] : 2026-07-28
 
 ### Fixes & Improvements
