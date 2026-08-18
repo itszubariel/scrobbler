@@ -83,6 +83,8 @@ export async function fetchWrappedData(
   const periodLabel = PERIOD_LABELS_WRAPPED[period] ?? "Last 7 days";
   const daysInPeriod = PERIOD_DAYS[period] ?? 7;
 
+  const artistLimit = period === "overall" ? 10 : 1000;
+
   const [userInfoRes, topArtistsRes, topTracksRes] = (await Promise.all([
     fetch(
       `https://ws.audioscrobbler.com/2.0/?method=user.getinfo&user=${encodeURIComponent(lfmUsername)}&api_key=${apiKey}&format=json`,
@@ -90,7 +92,7 @@ export async function fetchWrappedData(
       .then((r) => r.json())
       .catch(() => null),
     fetch(
-      `https://ws.audioscrobbler.com/2.0/?method=user.gettopartists&user=${encodeURIComponent(lfmUsername)}&period=${period}&limit=10&api_key=${apiKey}&format=json`,
+      `https://ws.audioscrobbler.com/2.0/?method=user.gettopartists&user=${encodeURIComponent(lfmUsername)}&period=${period}&limit=${artistLimit}&api_key=${apiKey}&format=json`,
     )
       .then((r) => r.json())
       .catch(() => null),
@@ -104,15 +106,23 @@ export async function fetchWrappedData(
   if (!userInfoRes || userInfoRes.error) return null;
 
   const user = userInfoRes.user;
-  const scrobbles = parseInt(user?.playcount ?? "0");
-  const artistCount = parseInt(user?.artist_count ?? "0");
-  const trackCount = parseInt(user?.track_count ?? "0");
-  const albumCount = parseInt(user?.album_count ?? "0");
+  const allTimeScrobbles = parseInt(user?.playcount ?? "0");
+  const allTimeArtistCount = parseInt(user?.artist_count ?? "0");
+  const allTimeTrackCount = parseInt(user?.track_count ?? "0");
+  const allTimeAlbumCount = parseInt(user?.album_count ?? "0");
 
   const topArtists: any[] = topArtistsRes?.topartists?.artist ?? [];
   const topTracks: any[] = topTracksRes?.toptracks?.track ?? [];
 
   if (topArtists.length === 0) return null;
+
+  const isOverall = period === "overall";
+  const scrobbles = isOverall
+    ? allTimeScrobbles
+    : topArtists.reduce((sum, a) => sum + parseInt(a.playcount ?? "0"), 0);
+  const artistCount = isOverall ? allTimeArtistCount : topArtists.length;
+  const trackCount = isOverall ? allTimeTrackCount : topTracks.length;
+  const albumCount = isOverall ? allTimeAlbumCount : 0;
 
   // Fetch artist images + artist info in parallel
   const [deezerResults, artistInfoResults] = (await Promise.all([
@@ -126,7 +136,7 @@ export async function fetchWrappedData(
       ),
     ),
     Promise.all(
-      topArtists.map((a) =>
+      topArtists.slice(0, 10).map((a) =>
         fetch(
           `https://ws.audioscrobbler.com/2.0/?method=artist.getinfo&artist=${encodeURIComponent(a.name)}&api_key=${apiKey}&format=json`,
         )
@@ -172,7 +182,7 @@ export async function fetchWrappedData(
   let totalPlaycount = 0;
   const tagWeights = new Map<string, number>();
 
-  for (let i = 0; i < topArtists.length; i++) {
+  for (let i = 0; i < Math.min(topArtists.length, 10); i++) {
     const artist = topArtists[i];
     const info = artistInfoResults[i];
     const listeners = parseInt(info?.artist?.stats?.listeners ?? "0") || 0;
