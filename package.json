@@ -8,7 +8,11 @@
     "dev": "tsx src/index.ts",
     "start": "tsx server/server.ts",
     "id": "tsx src/id.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "web:dev": "vite web",
+    "web:build": "tsc -p web && vite build web",
+    "web:preview": "vite preview web",
+    "heroku-postbuild": "npm run web:build"
   },
   "keywords": [],
   "author": "",
@@ -17,8 +21,12 @@
     "@types/express": "^5.0.6",
     "@types/node": "^22.0.0",
     "@types/pg": "^8.20.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "prisma": "^7.7.0",
-    "ts-node": "^10.9.2"
+    "ts-node": "^10.9.2",
+    "vite": "^8.4.4"
   },
   "dependencies": {
     "@napi-rs/canvas": "^0.1.97",
@@ -29,6 +37,9 @@
     "express": "^5.2.1",
     "node-fetch": "^3.3.2",
     "pg": "^8.20.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
     "tsx": "^4.21.0",
     "typescript": "^5.4.0"
   }
