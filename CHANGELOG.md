@@ -2,9 +2,35 @@
 
 All notable changes to scrobbler are documented here.
 
+## [1.5.0] : 2026-12-19
+
+### Website Redesign
+
+- Brand new look for the whole website, with the same soft white, soft black and purple, now with a Fraunces and Bricolage Grotesque type pairing, flat colors and hard offset shadows
+- New home page with a curtain intro, a headline whose letters stretch as your cursor gets close, and floating record sleeves you can click to scrobble
+- Live Discord demo that plays through 8 commands on its own (`/np`, `/chart`, `/taste`, `/wk`, `/wrapped`, `/compat`, `/timeline` and `/streak`), and you can click any command to replay it
+- Animated stats band with an odometer and scrambling text, a searchable and click-to-copy command reference, a community chat that plays out its testimonials, and a mini player at the bottom of the page
+- Added doll and aera to the community testimonials and to the live scrobble toasts in the hero
+- Redesigned About, Changelog, Legal, Status, 404 and Invite pages in the same style. Changelog has a version timeline and jump buttons, Legal has a sticky table of contents that follows your scroll, and Status has animated 60 day bars with hover details
+- The curtain intro now plays on whichever page you land on first, with no white flash on refresh
+- Nav shows the home page sections (home, commands, reference, community, faq) on the home page and the other pages (home, about, changelog, status, legal) everywhere else. Section links scroll smoothly and keep the address bar clean
+- Winter themed logo across the website
+- Respects reduced motion settings, works on phones, and supports light and dark mode
+
+### Infrastructure
+
+- Rebuilt the website as a React and TypeScript app (Vite) in `web/`, replacing the old static HTML pages
+- The Express server now serves the built site with clean URLs and redirects from the old domains
+- Moved from `scrobbler.is-a.bot` to `scrobbler.top`, with redirects from the old domain and the old Netlify address. Bot stats now come from `api.scrobbler.top`
+- Added `web:dev`, `web:build` and `web:preview` scripts, and the build now runs as part of the Heroku and Netlify deploys
+- Bumped the package version to 1.5.0
+
+---
+
 ## [1.4.3] : 2026-08-18
 
 ### Fixes & Improvements
+
 - Fixed `/wrapped` cover card always showing all-time scrobble count regardless of selected time period. The cover card now displays period-specific scrobble totals (e.g. last 7 days, last month) instead of always using the all-time count from `user.getinfo`.
 
 ---
@@ -12,6 +38,7 @@ All notable changes to scrobbler are documented here.
 ## [1.4.2] : 2026-07-28
 
 ### Fixes & Improvements
+
 - Fixed stale image issues in Discord by implementing cache busting for all canvas-generated images uploaded to Supabase Storage. All images now use a unique, timestamp-based filename.
 
 ---
@@ -19,6 +46,7 @@ All notable changes to scrobbler are documented here.
 ## [1.4.1] : 2026-07-17
 
 ### New Commands
+
 - `/loved` : View your paginated list of loved tracks from Last.fm, complete with cached pages and Discord native timestamps
 
 ---
@@ -26,6 +54,7 @@ All notable changes to scrobbler are documented here.
 ## [1.4.0] : 2026-07-06
 
 ### New Commands
+
 - `/era` : Your current music era based on dominant genre, with top 3 artists and most played track for the period. Supports all time periods, defaults to last month
 - `/milestone` : Canvas progress card showing how close you are to the next milestone across scrobbles, artists, albums, and tracks
 - `/overlap` : Find music shared across you and up to 9 other users, shows artists, tracks, albums, and genres every single person has in common
@@ -36,6 +65,7 @@ All notable changes to scrobbler are documented here.
 ## [1.3.1] : 2026-07-06
 
 ### New Commands
+
 - `/timeline artists` : Line chart of unique artists discovered per month
 - `/timeline albums` : Line chart of unique albums listened to per month
 - `/timeline tracks` : Line chart of total scrobbles per month
@@ -43,10 +73,12 @@ All notable changes to scrobbler are documented here.
 - `/timeline server` : Server-wide combined scrobble trend per month
 
 ### Improvements
+
 - All timeline commands support a `months` option (3, 6, or 12 months) and an optional `user` parameter
 - Timeline images cached for 60 minutes via Supabase Storage (`timeline-cache` bucket)
 
 ### Internal
+
 - Built custom line chart canvas renderer with smooth bezier curves, area fill, grid lines, and multi-series legend support
 
 ---
@@ -54,11 +86,13 @@ All notable changes to scrobbler are documented here.
 ## [1.3.0] : 2026-05-06
 
 ### New Commands
+
 - `/rec artists` : Get personalized artist recommendations based on your listening history
 - `/rec tracks` : Get personalized track recommendations based on your listening history
 - `/rec albums` : Get personalized album recommendations based on your listening history
 
 ### Improvements
+
 - All recommendation commands use Groq AI (llama-3.1-8b-instant) with JSON mode for reliable, contextual descriptions
 - Recommendations are cached for 6 hours per user per time period
 - Each recommendation includes a personalized reason referencing your actual top artists/tracks
@@ -66,6 +100,7 @@ All notable changes to scrobbler are documented here.
 - Recommendations can be generated for other users by using the optional `user` parameter
 
 ### Internal
+
 - Implemented generic caching system with `Cache` model replacing all specific cache tables
 - Removed deprecated cache models: `WrappedCache`, `RecentCache`, `TasteUserCache`, `TasteServerCache`, `StatsScrobblesCache`, `StatsArtistsCache`, `StatsAlbumsCache`, `StatsGenresCache`, `WkCache`
 - All commands now use unified `getCache()` and `setCache()` utilities from `cache.ts`
@@ -77,13 +112,15 @@ All notable changes to scrobbler are documented here.
 ## [1.2.1] : 2026-05-05
 
 ### Improvements
-- Status page degraded threshold changed from "any service degraded" to 
-  "majority of services degraded", minor issues no longer mark the 
+
+- Status page degraded threshold changed from "any service degraded" to
+  "majority of services degraded", minor issues no longer mark the
   entire status page as degraded
-- Database health check timeout increased from 1.2s to 2.0s to better 
+- Database health check timeout increased from 1.2s to 2.0s to better
   reflect acceptable response times and reduce false degraded states
 
 ### Internal
+
 - Codebase-wide formatting pass across 65 files (no logic changes)
 
 ---
@@ -91,6 +128,7 @@ All notable changes to scrobbler are documented here.
 ## [1.2.0] : 2026-04-25
 
 ### Fixes & Improvements
+
 - `/stats`, `/wk`, `/taste`, and `/recent` now cache all pages upfront on first run, page navigation is instant with no API calls on button clicks
 - Canvas images are pre-rendered and stored in Supabase Storage (`stats-cache`, `wk-cache`, `taste-cache` buckets), same approach as `/wrapped`
 - `/stats artists`, `/stats albums`, `/stats genres` now show all linked members with full pagination (was incorrectly capped at top 10)
@@ -105,6 +143,7 @@ All notable changes to scrobbler are documented here.
 ## [1.1.0] : 2026-04-18
 
 ### New Commands
+
 - `/info artist` : Artist info with bio, listeners, tags, similar artists, and personal playcount
 - `/info album` : Album info with track list, duration, release year, and personal playcount
 - `/info track` : Track info with duration, tags, wiki, loved status, and personal playcount
@@ -117,6 +156,7 @@ All notable changes to scrobbler are documented here.
 - `/wrapped` : Personalized Scrobbler Wrapped with 5 navigable canvas cards, cached via Supabase Storage
 
 ### Improvements
+
 - Autocomplete for `/wk` and `/info` now searches Last.fm globally when typing, shows personal top 20 when empty
 - Image fetching switched to iTunes API for tracks/albums (better K-pop coverage), Deezer for artists with exact name matching
 - `/stats` genre/artist/album leaderboards fixed to include all linked members (was incorrectly slicing to 10)
@@ -124,6 +164,7 @@ All notable changes to scrobbler are documented here.
 - All chart commands use consistent image sources: Deezer `picture_xl` for artists, iTunes for albums/tracks with Last.fm fallback
 
 ### Infrastructure
+
 - Added `WrappedCache` Prisma model for Supabase Storage URL caching
 - Added `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` environment variables
 
@@ -134,6 +175,7 @@ All notable changes to scrobbler are documented here.
 ### Initial Release
 
 #### Commands
+
 - `/link` : Last.fm OAuth flow with background polling (no redirect needed)
 - `/unlink` : Disconnect Last.fm account
 - `/profile` : Music profile with AI-generated bio via Groq
@@ -152,6 +194,7 @@ All notable changes to scrobbler are documented here.
 - `/help` : Interactive help with select menus per section
 
 #### Infrastructure
+
 - PostgreSQL via Prisma with `User`, `Server`, `ServerMember`, `Play`, and `PendingLink` models
 - Components V2 embeds throughout
 - Canvas-generated images for stats, taste, compat, and chart commands

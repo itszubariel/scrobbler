@@ -85,3 +85,4 @@ This repository is public so all users can verify what the bot does and confirm 
 - [Deezer API](https://developers.deezer.com) for artist artwork
 - [iTunes Search API](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI) for album/track artwork
 - [Supabase Storage](https://supabase.com/storage) for wrapped image caching
+- [React](https://react.dev), [Vite](https://vite.dev) and TypeScript for the website in `web/` (`npm run web:dev` to work on it, `npm run web:build` to ship it)
