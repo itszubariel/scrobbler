@@ -73,20 +73,36 @@ import path from "path";
 import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Redirect requests ending in .html to clean URL
 app.use((req: Request, res: Response, next: NextFunction) => {
-  if (req.path.endsWith('.html')) {
-    const cleanPath = req.path.slice(0, -5);
-    res.redirect(301, cleanPath);
+  if (req.path.endsWith(".html")) {
+    const clean = req.path.slice(0, -5);
+    res.redirect(301, clean === "/index" ? "/" : clean);
     return;
   }
   next();
 });
 
-app.use(express.static(path.join(__dirname, "../public"), {
-  extensions: ['html'],
-  dotfiles: 'allow'
-}));
+const WEB_DIST = path.join(__dirname, "../web/dist");
+
+app.use(
+  express.static(WEB_DIST, {
+    dotfiles: "allow",
+  }),
+);
+
+app.use((req: Request, res: Response, next: NextFunction) => {
+  if (
+    (req.method !== "GET" && req.method !== "HEAD") ||
+    req.path.startsWith("/api") ||
+    path.extname(req.path)
+  ) {
+    next();
+    return;
+  }
+  res.sendFile(path.join(WEB_DIST, "index.html"), (err) => {
+    if (err) next();
+  });
+});
 
 // Start server
 const PORT = parseInt(process.env.PORT ?? "3001", 10);
