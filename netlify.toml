@@ -1,0 +1,26 @@
+[build]
+  publish = "public"
+
+[[redirects]]
+  from = "https://scrobbler.netlify.app/*"
+  to = "https://scrobbler.top/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://scrobbler.is-a.bot/*"
+  to = "https://scrobbler.top/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.scrobbler.is-a.bot/*"
+  to = "https://scrobbler.top/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://app.scrobbler.is-a.bot/*"
+  to = "https://app.scrobbler.top/:splat"
+  status = 301
+  force = true

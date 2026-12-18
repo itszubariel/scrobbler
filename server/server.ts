@@ -18,7 +18,7 @@ import type {
 } from "./healthChecks.js";
 
 // Allowed CORS origins
-const ALLOWED_ORIGINS = ["https://scrobbler.is-a.bot"];
+const ALLOWED_ORIGINS = ["https://scrobbler.top"];
 
 function isAllowedOrigin(origin: string | undefined): boolean {
   if (!origin) return false;
@@ -26,6 +26,23 @@ function isAllowedOrigin(origin: string | undefined): boolean {
 }
 
 const app = express();
+
+const LEGACY_HOSTS: Record<string, string> = {
+  "scrobbler.is-a.bot": "scrobbler.top",
+  "www.scrobbler.is-a.bot": "scrobbler.top",
+  "app.scrobbler.is-a.bot": "app.scrobbler.top",
+  "scrobbler.netlify.app": "scrobbler.top",
+};
+
+app.use((req: Request, res: Response, next: NextFunction) => {
+  const host = (req.headers.host ?? "").toLowerCase().split(":")[0] ?? "";
+  const target = LEGACY_HOSTS[host];
+  if (target) {
+    res.redirect(301, `https://${target}${req.originalUrl}`);
+    return;
+  }
+  next();
+});
 
 app.use((req: Request, res: Response, next: NextFunction) => {
   const origin = req.headers.origin;
