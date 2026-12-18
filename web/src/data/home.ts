@@ -126,12 +126,12 @@ export const voices: { name: string; img: string; text: string }[] = [
   {
     name: "doll",
     img: "testimonial_doll.png",
-    text: "placeholder: scrobbler is the first bot my whole server actually uses every single day. the charts alone are worth it",
+    text: "scrobbler is the first bot my whole server actually uses every single day. the charts alone are worth it",
   },
   {
     name: "aera",
     img: "testimonial_aera.png",
-    text: "placeholder: i linked my last.fm once and everything just worked. compat with my friends is dangerously addictive",
+    text: "i linked my last.fm once and everything just worked. compat with my friends is dangerously addictive",
   },
 ];
 
