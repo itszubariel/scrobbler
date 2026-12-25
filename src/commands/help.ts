@@ -189,7 +189,7 @@ export const helpCommand: Command = {
     );
     container.addTextDisplayComponents(
       new TextDisplayBuilder().setContent(
-        `-# Made with ${E.heart} by Zubariel • 41 commands`,
+        `-# Made with ${E.heart} at Zerogrove • 41 commands`,
       ),
     );
 

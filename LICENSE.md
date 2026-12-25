@@ -1,6 +1,6 @@
 # Source Available License
 
-Copyright (c) 2026 Zubariel. All rights reserved.
+Copyright © 2026 Zerogrove (scrobbler). All rights reserved.
 
 ## Permissions
 

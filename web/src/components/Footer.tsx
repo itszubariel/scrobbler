@@ -56,7 +56,7 @@ export function Footer() {
           ))}
         </div>
         <div className="foot__base">
-          <span>© 2026 scrobbler. all rights reserved.</span>
+          <span>© 2026 scrobbler, grown at <a href="https://zerogrove.com" {...external}>Zerogrove</a></span>
           <span>made with ♥ for music lovers</span>
         </div>
       </div>

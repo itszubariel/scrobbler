@@ -28,7 +28,7 @@ export function About() {
   const team = [
     {
       name: "Zubariel",
-      role: "developer",
+      role: "developer at Zerogrove",
       img: "https://zubs.me/images/1pfp.jpg",
       alt: "Zubariel profile picture",
       text: "Built scrobbler from the ground up to bring Last.fm’s social music features to Discord. Passionate about music discovery and building tools that connect people through shared taste.",
