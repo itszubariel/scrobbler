@@ -45,12 +45,10 @@ export async function executeChartServer(interaction: any): Promise<void> {
   const { cols, rows, count } = SIZE_MAP[size] ?? SIZE_MAP["3x3"]!;
   const guildName = interaction.guild.name;
 
-  // Check cache first
   const cacheKey = `chart_server_${interaction.guildId}_${type}_${period}_${size}`;
   const cached = await getCache<CachedChart>(cacheKey);
 
   if (cached && cached.imageUrl) {
-    // Cache hit - skip all generation and send cached URL
     const typeLabel =
       type === "artists" ? "Artists" : type === "albums" ? "Albums" : "Tracks";
 
@@ -143,7 +141,6 @@ export async function executeChartServer(interaction: any): Promise<void> {
           : type === "albums"
             ? (entry.artist?.name ?? "")
             : (entry.artist?.name ?? "");
-      // Key by "name|||artist" for tracks/albums to avoid merging same-named items from different artists
       const key =
         type === "tracks" || type === "albums" ? `${name}|||${artist}` : name;
       const existing = playMap.get(key);
@@ -211,7 +208,7 @@ export async function executeChartServer(interaction: any): Promise<void> {
         ) ??
         results[0] ??
         null;
-      imageUrl = match?.picture_xl ?? null;
+      imageUrl = match?.picture_big ?? match?.picture_xl ?? null;
     } else {
       const raw = imageResults[i]?.results?.[0]?.artworkUrl100 ?? null;
       imageUrl = raw ? (raw as string).replace("100x100bb", "600x600bb") : null;
@@ -221,14 +218,12 @@ export async function executeChartServer(interaction: any): Promise<void> {
 
   const buffer = await buildGridCanvas(items, cols, rows, count);
 
-  // Upload to Supabase
   const imageUrl = await uploadToSupabase(
     buffer,
     "chart-cache",
     `${interaction.guildId}_${type}_${period}_${size}_${Date.now()}.png`,
   );
 
-  // Save to cache
   const cacheData: CachedChart = { imageUrl };
   await setCache(cacheKey, cacheData, 60);
 
