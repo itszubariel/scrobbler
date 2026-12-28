@@ -17,7 +17,6 @@ import type {
   StatusResponse,
 } from "./healthChecks.js";
 
-// Allowed CORS origins
 const ALLOWED_ORIGINS = ["https://scrobbler.top"];
 
 function isAllowedOrigin(origin: string | undefined): boolean {
@@ -60,15 +59,12 @@ app.use((req: Request, res: Response, next: NextFunction) => {
   next();
 });
 
-// Mount status router
 app.use("/api/status", createStatusRouter(prisma, client));
 
-// Root route (API status)
 app.get("/api", (_req: Request, res: Response) => {
-  res.json({ status: "ok", name: "scrobbler api", version: "1.3.0" });
+  res.json({ status: "ok", name: "scrobbler api", version: "1.6.0" });
 });
 
-// Serve static files from the 'public' directory
 import path from "path";
 import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -87,6 +83,16 @@ const WEB_DIST = path.join(__dirname, "../web/dist");
 app.use(
   express.static(WEB_DIST, {
     dotfiles: "allow",
+    setHeaders: (res, filePath) => {
+      const file = path.basename(filePath);
+      if (file.endsWith(".html")) {
+        res.setHeader("Cache-Control", "no-cache");
+      } else if (/-[\w-]{8,}\.(js|css|woff2?)$/.test(file)) {
+        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      } else {
+        res.setHeader("Cache-Control", "public, max-age=86400");
+      }
+    },
   }),
 );
 
@@ -99,12 +105,12 @@ app.use((req: Request, res: Response, next: NextFunction) => {
     next();
     return;
   }
+  res.setHeader("Cache-Control", "no-cache");
   res.sendFile(path.join(WEB_DIST, "index.html"), (err) => {
     if (err) next();
   });
 });
 
-// Start server
 const PORT = parseInt(process.env.PORT ?? "3001", 10);
 
 app.listen(PORT, () => {
