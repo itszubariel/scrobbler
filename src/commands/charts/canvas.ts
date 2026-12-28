@@ -1,4 +1,5 @@
-import { createCanvas, loadImage } from "@napi-rs/canvas";
+import { createCanvas } from "@napi-rs/canvas";
+import { preloadImages } from "../../images.js";
 
 const CELL = 200;
 
@@ -16,6 +17,9 @@ export async function buildGridCanvas(
 ): Promise<Buffer> {
   const canvas = createCanvas(cols * CELL, rows * CELL);
   const ctx = canvas.getContext("2d");
+  const images = await preloadImages(
+    Array.from({ length: count }, (_, i) => items[i]?.imageUrl),
+  );
 
   for (let i = 0; i < count; i++) {
     const item = items[i];
@@ -27,14 +31,8 @@ export async function buildGridCanvas(
     ctx.fillStyle = "#1a1a1a";
     ctx.fillRect(x, y, CELL, CELL);
 
-    if (item?.imageUrl) {
-      try {
-        const img = await loadImage(item.imageUrl);
-        ctx.drawImage(img, x, y, CELL, CELL);
-      } catch {
-        /* fallback */
-      }
-    }
+    const img = images[i];
+    if (img) ctx.drawImage(img, x, y, CELL, CELL);
 
     const grad = ctx.createLinearGradient(x, y + CELL - 100, x, y + CELL);
     grad.addColorStop(0, "rgba(0,0,0,0)");
