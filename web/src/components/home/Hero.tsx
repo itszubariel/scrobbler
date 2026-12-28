@@ -192,7 +192,7 @@ export function Hero() {
           </Magnetic>
           <Magnetic>
             <a className="btn btn--ghost" href="https://app.scrobbler.top" target="_blank" rel="noopener noreferrer">
-              open dashboard
+              open web app
             </a>
           </Magnetic>
         </div>
