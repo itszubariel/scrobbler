@@ -14,9 +14,236 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    "version": "v1.6.0",
+    "date": "december 28, 2026",
+    "latest": true,
+    "groups": [
+      {
+        "label": "new commands",
+        "items": [
+          [
+            {
+              "code": "/onthisday"
+            },
+            " shows what you were listening to on today's date in each past year, with scrobble counts and your top artist and track for every year"
+          ],
+          [
+            {
+              "code": "/obsession"
+            },
+            " finds the artists you're playing far more than usual this week, compared with the 23 days before, drawn as a bar chart of this week against a usual week"
+          ],
+          [
+            {
+              "code": "/clock"
+            },
+            " draws a heatmap of the hours and weekdays you listen the most, with an optional UTC offset for your timezone, and tells you whether you're a night owl or an early bird"
+          ],
+          [
+            {
+              "code": "/roast"
+            },
+            " gives you a friendly roast of your music taste, and a different one every day"
+          ],
+          [
+            {
+              "code": "/guess"
+            },
+            " is a 5 round game where you name the artist behind tracks from your own library"
+          ]
+        ]
+      },
+      {
+        "label": "speed and caching",
+        "items": [
+          [
+            "Added a shared request layer to the bot with timeouts, automatic retries, a limit on simultaneous Last.fm requests and merging of identical requests, so one slow response no longer holds up a command"
+          ],
+          [
+            "Short lived caching for Last.fm, Deezer and iTunes lookups, tuned per kind of data: scrobble counts stay within 30 seconds, top lists within a minute, and artist tags and similar artists are kept for days. Now playing and recent tracks are never cached"
+          ],
+          [
+            "Added an in-memory layer in front of the database cache and a 30 second cache for user lookups, and expired cache rows are now cleaned up every hour"
+          ],
+          [
+            "Chart images are downloaded in parallel and cached while drawing, and ",
+            {
+              "code": "/np"
+            },
+            " now fetches the track, artist and album details at the same time"
+          ],
+          [
+            "Server charts and artist charts use a smaller artist picture that matches the size they're drawn at"
+          ],
+          [
+            "Optional hourly cleanup of old files in Supabase storage, controlled by ",
+            {
+              "code": "STORAGE_RETENTION_DAYS"
+            },
+            ". It leaves files that were re-uploaded recently alone"
+          ],
+          [
+            "The website now caches its built files for a year and always checks the page itself for updates"
+          ]
+        ]
+      },
+      {
+        "label": "web app",
+        "items": [
+          [
+            "The dashboard is now scrobbler web: the bot in your browser, cut down to five pages (home, charts, insights, discover and wrapped) with tabs inside each one"
+          ],
+          [
+            "Covers ",
+            {
+              "code": "/np"
+            },
+            ", ",
+            {
+              "code": "/profile"
+            },
+            ", ",
+            {
+              "code": "/recent"
+            },
+            ", ",
+            {
+              "code": "/loved"
+            },
+            ", ",
+            {
+              "code": "/onthisday"
+            },
+            ", ",
+            {
+              "code": "/obsession"
+            },
+            ", ",
+            {
+              "code": "/chart"
+            },
+            ", ",
+            {
+              "code": "/timeline"
+            },
+            ", ",
+            {
+              "code": "/taste"
+            },
+            ", ",
+            {
+              "code": "/clock"
+            },
+            ", ",
+            {
+              "code": "/personality"
+            },
+            ", ",
+            {
+              "code": "/compat"
+            },
+            ", ",
+            {
+              "code": "/era"
+            },
+            ", ",
+            {
+              "code": "/milestone"
+            },
+            ", ",
+            {
+              "code": "/streak"
+            },
+            ", ",
+            {
+              "code": "/bingo"
+            },
+            ", ",
+            {
+              "code": "/roast"
+            },
+            ", ",
+            {
+              "code": "/rec"
+            },
+            ", ",
+            {
+              "code": "/discovery"
+            },
+            ", ",
+            {
+              "code": "/guess"
+            },
+            " and ",
+            {
+              "code": "/wrapped"
+            },
+            ". Only the commands that depend on Discord, like ",
+            {
+              "code": "/link"
+            },
+            " and the server commands, stay in the bot"
+          ],
+          [
+            "New tabs for loved tracks, on this day, obsession, a timeline of your listening, a listening clock in your own timezone, era, milestones, bingo you can download as an image, a roast and a guessing game"
+          ],
+          [
+            "Wrapped is now a story that fills the whole page, with 9 animated slides in the scrobbler colours (your totals, top artist, top artists, top song, top songs, genres, how underground you are and a summary card), automatic playback, pause and hold-to-pause, tap or arrow keys to move, fullscreen, and your scrobbles counted for the exact period you pick"
+          ],
+          [
+            "Old links to recent, taste and streaks keep working and open the new tabs"
+          ],
+          [
+            "New look that matches the website, with a floating top navigation bar, a command palette (",
+            {
+              "code": "Ctrl+K"
+            },
+            "), keyboard shortcuts (",
+            {
+              "code": "1"
+            },
+            " to ",
+            {
+              "code": "5"
+            },
+            " for the pages) and a mobile tab bar"
+          ],
+          [
+            "Sections and images load as soon as the data arrives, and the rest fills in afterwards. Old data is shown instantly and refreshed in the background"
+          ],
+          [
+            "Returning visitors skip the login check and go straight to their page"
+          ],
+          [
+            "Last.fm requests now go through a cached proxy, so the API key is no longer in the code sent to the browser"
+          ],
+          [
+            "Each tab loads on demand, which makes the first load about 20% smaller"
+          ],
+          [
+            "Recent tracks refresh every 30 seconds while the tab is open"
+          ],
+          [
+            "Added a 404 page for unknown addresses and replaced the dotted background with a plain one"
+          ]
+        ]
+      },
+      {
+        "label": "infrastructure",
+        "items": [
+          [
+            "Turned on row level security for all database tables and added a missing index on server members"
+          ],
+          [
+            "Bumped the package version to 1.6.0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "version": "v1.5.0",
     "date": "december 19, 2026",
-    "latest": true,
     "groups": [
       {
         "label": "website redesign",
