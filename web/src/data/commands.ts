@@ -187,6 +187,31 @@ export const commandGroups: CommandGroup[] = [
         "cmd": "/bingo",
         "desc": "Generate a music taste bingo card from your listening history.",
         "usage": "/bingo [user]"
+      },
+      {
+        "cmd": "/onthisday",
+        "desc": "See what you were listening to on today's date in each past year.",
+        "usage": "/onthisday [user]"
+      },
+      {
+        "cmd": "/obsession",
+        "desc": "Find the artists you're playing far more than usual this week.",
+        "usage": "/obsession [user]"
+      },
+      {
+        "cmd": "/clock",
+        "desc": "A heatmap of the hours and weekdays you listen the most, plus your listening type.",
+        "usage": "/clock [user] [utc_offset]"
+      },
+      {
+        "cmd": "/roast",
+        "desc": "A friendly roast of your music taste that changes every day.",
+        "usage": "/roast [user]"
+      },
+      {
+        "cmd": "/guess",
+        "desc": "A 5 round game where you name the artist behind tracks from your own library.",
+        "usage": "/guess"
       }
     ]
   },
