@@ -17,6 +17,7 @@ import { cmdMention, pageStr } from "../utils.js";
 import { buildRecentContainer } from "../commands/recent.js";
 import { PERIOD_LABELS_TASTE } from "../commands/taste/taste.js";
 import { PERIOD_LABELS_WRAPPED } from "../commands/wrapped.js";
+import { handleGuessButton } from "../commands/guess.js";
 
 const EXPIRED_MSG = (cmd: string) =>
   `${E.reject} This session has expired. Please run ${cmdMention(cmd)} again.`;
@@ -73,7 +74,11 @@ export async function handleButtonInteraction(interaction: any): Promise<void> {
   const { customId, guildId, guild } = interaction;
   const clickerId = interaction.user.id;
 
-  // ─── Stats scrobbles pagination ────────────────────────────────────────────────
+  if (customId.startsWith("guess_")) {
+    await handleGuessButton(interaction);
+    return;
+  }
+
   if (
     customId.startsWith("stats_prev_") ||
     customId.startsWith("stats_next_")
@@ -119,7 +124,6 @@ export async function handleButtonInteraction(interaction: any): Promise<void> {
     return;
   }
 
-  // ─── Recent tracks pagination ──────────────────────────────────────────────────
   if (
     customId.startsWith("recent_prev_") ||
     customId.startsWith("recent_next_")
@@ -385,7 +389,6 @@ export async function handleButtonInteraction(interaction: any): Promise<void> {
     return;
   }
 
-  // ─── Taste server pagination ───────────────────────────────────────────────────
   if (
     customId.startsWith("taste_server_prev_") ||
     customId.startsWith("taste_server_next_")
@@ -480,7 +483,6 @@ export async function handleButtonInteraction(interaction: any): Promise<void> {
     return;
   }
 
-  // ─── Stats artists pagination ──────────────────────────────────────────────────
   if (
     customId.startsWith("stats_artists_prev_") ||
     customId.startsWith("stats_artists_next_")
@@ -526,7 +528,6 @@ export async function handleButtonInteraction(interaction: any): Promise<void> {
     return;
   }
 
-  // ─── Stats albums pagination ───────────────────────────────────────────────────
   if (
     customId.startsWith("stats_albums_prev_") ||
     customId.startsWith("stats_albums_next_")
@@ -572,7 +573,6 @@ export async function handleButtonInteraction(interaction: any): Promise<void> {
     return;
   }
 
-  // ─── Stats genres pagination ───────────────────────────────────────────────────
   if (
     customId.startsWith("stats_genres_prev_") ||
     customId.startsWith("stats_genres_next_")
@@ -618,7 +618,6 @@ export async function handleButtonInteraction(interaction: any): Promise<void> {
     return;
   }
 
-  // ─── WK pagination ────────────────────────────────────────────────────────────
   if (/^wk_(artist|album|track|genre)_(prev|next)_/.test(customId)) {
     const match = customId.match(
       /^wk_(artist|album|track|genre)_(prev|next)_(\d+)_([^_]+)_(.+)$/,
@@ -630,18 +629,14 @@ export async function handleButtonInteraction(interaction: any): Promise<void> {
     const decodedKey = decodeURIComponent(encodedKey);
     await interaction.deferUpdate();
 
-    // Build cache key based on type
     let cacheKey: string;
     if (type === "artist") {
       cacheKey = `wk_artists_${storedGuildId}_${decodedKey}`;
     } else if (type === "track") {
-      // Track format is "trackName_artistName"
       cacheKey = `wk_tracks_${storedGuildId}_${decodedKey}`;
     } else if (type === "album") {
-      // Album format is "albumName_artistName"
       cacheKey = `wk_albums_${storedGuildId}_${decodedKey}`;
     } else {
-      // genre
       cacheKey = `wk_genres_${storedGuildId}_${decodedKey}`;
     }
 
@@ -676,7 +671,6 @@ export async function handleButtonInteraction(interaction: any): Promise<void> {
     return;
   }
 
-  // ─── Wrapped navigation ───────────────────────────────────────────────────────
   if (
     customId.startsWith("wrapped_prev_") ||
     customId.startsWith("wrapped_next_")
@@ -685,14 +679,13 @@ export async function handleButtonInteraction(interaction: any): Promise<void> {
     const direction = parts[1] as "prev" | "next";
     const currentPage = parseInt(parts[2]);
     const targetDiscordId = parts[3];
-    const period = parts[4] || "7day"; // Extract period from customId
+    const period = parts[4] || "7day";
     if (clickerId !== targetDiscordId) return;
     await interaction.deferUpdate();
 
     const TOTAL = 5;
     const newPage = direction === "next" ? currentPage + 1 : currentPage - 1;
 
-    // Get cache for the specific period
     const cacheKey = `wrapped_${targetDiscordId}_${period}`;
     const cache = await getCache<{ imageUrls: string[] }>(cacheKey);
 
