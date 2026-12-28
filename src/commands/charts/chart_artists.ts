@@ -52,12 +52,10 @@ export async function executeTopArtists(interaction: any): Promise<void> {
   const size = interaction.options.getString("size") ?? "3x3";
   const { cols, rows, count } = SIZE_MAP[size] ?? SIZE_MAP["3x3"]!;
 
-  // Check cache first
   const cacheKey = `chart_artists_${targetDiscordUser.id}_${period}_${size}`;
   const cached = await getCache<CachedChart>(cacheKey);
 
   if (cached && cached.imageUrl) {
-    // Cache hit - skip all generation and send cached URL
     const dbUser = await prisma.user.findUnique({
       where: { discordId: targetDiscordUser.id },
     });
@@ -170,7 +168,7 @@ export async function executeTopArtists(interaction: any): Promise<void> {
     return {
       name: a.name,
       plays: parseInt(a.playcount),
-      imageUrl: match?.picture_xl ?? null,
+      imageUrl: match?.picture_big ?? match?.picture_xl ?? null,
     };
   });
 
@@ -178,14 +176,12 @@ export async function executeTopArtists(interaction: any): Promise<void> {
 
   console.log("About to upload chart, buffer size:", buffer.length);
 
-  // Upload to Supabase
   const imageUrl = await uploadToSupabase(
     buffer,
     "chart-cache",
     `${targetDiscordUser.id}_artists_${period}_${size}_${Date.now()}.png`,
   );
 
-  // Save to cache
   const cacheData: CachedChart = { imageUrl };
   await setCache(cacheKey, cacheData, 60);
 
