@@ -107,6 +107,19 @@ export const npCommand: Command = {
       ? parseInt(track.date.uts)
       : null;
 
+    const artistInfoPromise = fetch(
+      `https://ws.audioscrobbler.com/2.0/?method=artist.getInfo&artist=${encodeURIComponent(artistName)}&api_key=${apiKey}&format=json`,
+    )
+      .then((r) => r.json() as Promise<any>)
+      .catch(() => null);
+    const albumInfoPromise = albumName
+      ? fetch(
+          `https://ws.audioscrobbler.com/2.0/?method=album.getInfo&artist=${encodeURIComponent(artistName)}&album=${encodeURIComponent(albumName)}&api_key=${apiKey}&format=json`,
+        )
+          .then((r) => r.json() as Promise<any>)
+          .catch(() => null)
+      : null;
+
     let userPlayCount: string | null = null;
     let topTags: string | null = null;
     let isLoved = false;
@@ -148,13 +161,9 @@ export const npCommand: Command = {
       }
     } catch {}
 
-    // Fallback: try album.getInfo for release year if not found from track
     if (!releaseYear && albumName) {
       try {
-        const albumInfoRes = await fetch(
-          `https://ws.audioscrobbler.com/2.0/?method=album.getInfo&artist=${encodeURIComponent(artistName)}&album=${encodeURIComponent(albumName)}&api_key=${apiKey}&format=json`,
-        );
-        const albumInfo = (await albumInfoRes.json()) as any;
+        const albumInfo = (await albumInfoPromise) as any;
         const albumWikiDate = albumInfo.album?.wiki?.published;
         if (albumWikiDate) {
           const yearMatch = albumWikiDate.match(/\b(19|20)\d{2}\b/);
@@ -165,10 +174,7 @@ export const npCommand: Command = {
 
     let listenerCount: string | null = null;
     try {
-      const artistInfoRes = await fetch(
-        `https://ws.audioscrobbler.com/2.0/?method=artist.getInfo&artist=${encodeURIComponent(artistName)}&api_key=${apiKey}&format=json`,
-      );
-      const artistInfo = (await artistInfoRes.json()) as any;
+      const artistInfo = (await artistInfoPromise) as any;
       const listeners = parseInt(artistInfo.artist?.stats?.listeners ?? "0");
       if (listeners >= 1_000_000) {
         listenerCount = `${(listeners / 1_000_000).toFixed(1)}M listeners`;
@@ -179,7 +185,6 @@ export const npCommand: Command = {
       }
     } catch {}
 
-    // Status line
     let statusLine: string;
     if (isNowPlaying) {
       statusLine = `${E.musicalNote} Scrobbling • Now`;
@@ -190,7 +195,6 @@ export const npCommand: Command = {
       statusLine = `${E.musicLast} Last Scrobbled${timestampStr}`;
     }
 
-    // Build section text displays (max 3)
     const sectionTexts: InstanceType<typeof TextDisplayBuilder>[] = [
       new TextDisplayBuilder().setContent(statusLine),
       new TextDisplayBuilder().setContent(`### [${trackName}](${trackUrl})`),
@@ -199,7 +203,6 @@ export const npCommand: Command = {
       ),
     ];
 
-    // Dynamic layout: if album name is long (>15 chars), move "Your Plays" below with genre
     const ALBUM_SUFFIX_PATTERN =
       /[\s\-–(]+(?:OKNOTOK\s*\d{4}\s*\d{4}|remaster(?:ed)?(?:\s+\d{4})?|deluxe(?:\s+edition)?|special(?:\s+edition)?|expanded(?:\s+edition)?|anniversary(?:\s+edition)?|\d{4}\s+remaster(?:ed)?|bonus\s+tracks?|explicit\s+version|standard\s+edition|collector[''s]*\s+edition).*$/i;
     const albumCleaned = albumName
@@ -210,7 +213,6 @@ export const npCommand: Command = {
     const albumIsLong =
       albumCleaned && albumCleaned.length > ALBUM_LENGTH_THRESHOLD;
 
-    // Truncate very long album names with ellipsis
     const MAX_ALBUM_DISPLAY = 30;
     const albumDisplay = albumCleaned
       ? albumCleaned.length > MAX_ALBUM_DISPLAY
@@ -218,23 +220,17 @@ export const npCommand: Command = {
         : albumCleaned
       : null;
 
-    // Album line — release year always stays next to album name
     const albumLine = albumDisplay
       ? releaseYear
         ? `**Album:** ${albumDisplay} • ${releaseYear}`
         : `**Album:** ${albumDisplay}`
       : null;
 
-    // "Your Plays" placement depends on album name length:
-    // Short album (≤20): inline next to album line
-    // Long album (>20): moved below genre
-    // No album: own line
     let albumWithPlays: string | null = null;
     let playsBelow: string | null = null;
 
     if (userPlayCount) {
       if (albumIsLong) {
-        // Long album: plays go below genre, heart follows plays
         playsBelow = `**Your plays:** ${userPlayCount}`;
       } else if (albumLine) {
         albumWithPlays = `${albumLine} • **Your plays:** ${userPlayCount}`;
@@ -246,7 +242,6 @@ export const npCommand: Command = {
     const genreLine = topTags ? `**Genre:** ${topTags}` : null;
     const lovedIndicator = isLoved ? E.heart : null;
 
-    // Heart follows plays when plays is below (long album), otherwise stays on genre
     const heartOnPlays = lovedIndicator && (albumIsLong || !albumLine);
     const heartOnGenre = lovedIndicator && !heartOnPlays;
 
