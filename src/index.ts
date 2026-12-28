@@ -1,3 +1,4 @@
+import "./http.js";
 import pkg from "discord.js";
 const {
   Client,
@@ -12,6 +13,9 @@ import * as dotenv from "dotenv";
 import { handleButtonInteraction } from "./handlers/buttons.js";
 import "./fonts.js";
 import { E } from "./emojis.js";
+import { sweepExpiredCache } from "./cache.js";
+import { sweepHttpCache } from "./http.js";
+import { sweepStorage } from "./uploadToSupabase.js";
 
 dotenv.config();
 
@@ -30,7 +34,6 @@ export const client = new Client({
   ],
 });
 
-// Extend the client to hold commands
 const commands = new Collection<string, Command>();
 
 import { linkCommand } from "./commands/link.js";
@@ -49,6 +52,16 @@ import { tasteCommand } from "./commands/taste/taste.js";
 commands.set(tasteCommand.data.name, tasteCommand);
 import { recentCommand } from "./commands/recent.js";
 commands.set(recentCommand.data.name, recentCommand);
+import { onThisDayCommand } from "./commands/onthisday.js";
+commands.set(onThisDayCommand.data.name, onThisDayCommand);
+import { obsessionCommand } from "./commands/obsession.js";
+commands.set(obsessionCommand.data.name, obsessionCommand);
+import { clockCommand } from "./commands/clock.js";
+commands.set(clockCommand.data.name, clockCommand);
+import { roastCommand } from "./commands/roast.js";
+commands.set(roastCommand.data.name, roastCommand);
+import { guessCommand } from "./commands/guess.js";
+commands.set(guessCommand.data.name, guessCommand);
 import { lovedCommand } from "./commands/loved.js";
 commands.set(lovedCommand.data.name, lovedCommand);
 import { statsCommand } from "./commands/stats/stats.js";
@@ -117,7 +130,6 @@ async function deployCommands() {
     )) as any[];
     for (const cmd of registered) commandIds.set(cmd.name, cmd.id);
   } else {
-    // In production: register global commands (excluding dev)
     await rest.put(Routes.applicationCommands(clientId), {
       body: globalCommandData,
     });
@@ -191,6 +203,14 @@ client.once("clientReady", async (readyClient) => {
 
   setNextStatus();
   setInterval(setNextStatus, 15_000);
+
+  const sweep = () => {
+    sweepHttpCache();
+    sweepExpiredCache().catch(() => {});
+    sweepStorage().catch(() => {});
+  };
+  setTimeout(sweep, 60_000);
+  setInterval(sweep, 60 * 60 * 1000);
 
   try {
     await deployCommands();
