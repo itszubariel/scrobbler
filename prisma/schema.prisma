@@ -35,6 +35,7 @@ model ServerMember {
   user      User     @relation(fields: [userId], references: [id])
   server    Server   @relation(fields: [serverId], references: [id])
   @@unique([userId, serverId])
+  @@index([serverId])
 }
 
 model Play {
