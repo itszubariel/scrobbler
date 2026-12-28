@@ -67,7 +67,7 @@ export function Numbers() {
       <div className="wrap hx-num__grid" ref={ref}>
         <div className="hx-num__cell">
           <b>
-            <Odometer value={40} active={seen} />+
+            <Odometer value={45} active={seen} />+
           </b>
           <span>slash commands</span>
         </div>
