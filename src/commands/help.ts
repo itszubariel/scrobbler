@@ -103,6 +103,20 @@ const sections = [
         desc: "Your listening milestones and progress to the next one",
       },
       { name: "bingo", desc: "Your music taste bingo card" },
+      {
+        name: "onthisday",
+        desc: "What you were listening to on this date in past years",
+      },
+      {
+        name: "obsession",
+        desc: "The artists you're playing far more than usual this week",
+      },
+      { name: "clock", desc: "When in the day and week you listen the most" },
+      { name: "roast", desc: "A friendly roast of your music taste" },
+      {
+        name: "guess",
+        desc: "Name the artist behind tracks from your own library",
+      },
     ],
   },
   {
