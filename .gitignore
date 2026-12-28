@@ -5,3 +5,6 @@ node_modules
 client/
 todo.txt
 web/dist
+
+# Local Netlify folder
+.netlify
