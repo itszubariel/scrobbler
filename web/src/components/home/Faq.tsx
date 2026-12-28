@@ -19,7 +19,7 @@ const items: FaqItem[] = [
   },
   {
     q: "Is it free?",
-    a: "Yes, completely. All 40+ commands are available to every user with no paywalls, premium tiers or usage limits.",
+    a: "Yes, completely. All 45+ commands are available to every user with no paywalls, premium tiers or usage limits.",
   },
   {
     q: "What is Last.fm?",
