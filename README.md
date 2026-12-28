@@ -45,6 +45,11 @@ scrobbler connects your Last.fm account to Discord. Once linked, you can see wha
 | `/era` | What's your current music era? |
 | `/milestone` | Your listening milestones and progress to the next one |
 | `/bingo` | Your music taste bingo card |
+| `/onthisday` | What you were listening to on this date in past years |
+| `/obsession` | The artists you're playing far more than usual this week |
+| `/clock` | A heatmap of when in the day and week you listen the most |
+| `/roast` | A friendly roast of your music taste |
+| `/guess` | Name the artist behind tracks from your own library |
 | `/rec artists` | Get personalized artist recommendations |
 | `/rec tracks` | Get personalized track recommendations |
 | `/rec albums` | Get personalized album recommendations |
@@ -65,7 +70,7 @@ scrobbler connects your Last.fm account to Discord. Once linked, you can see wha
 > [Invite scrobbler now](https://scrobbler.top/invite)
 
 **Website:** [scrobbler.top](https://scrobbler.top)  
-**Dashboard:** [app.scrobbler.top](https://app.scrobbler.top)
+**Web app:** [app.scrobbler.top](https://app.scrobbler.top)
 
 ---
 
@@ -84,5 +89,5 @@ This repository is public so all users can verify what the bot does and confirm 
 - [Last.fm API](https://www.last.fm/api) for music data
 - [Deezer API](https://developers.deezer.com) for artist artwork
 - [iTunes Search API](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI) for album/track artwork
-- [Supabase Storage](https://supabase.com/storage) for wrapped image caching
+- [Supabase Storage](https://supabase.com/storage) for chart, wrapped and listening clock image caching
 - [React](https://react.dev), [Vite](https://vite.dev) and TypeScript for the website in `web/` (`npm run web:dev` to work on it, `npm run web:build` to ship it)
