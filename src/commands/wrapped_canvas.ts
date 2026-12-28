@@ -1,4 +1,5 @@
 import { createCanvas, loadImage } from "@napi-rs/canvas";
+import { loadImageCached } from "../images.js";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
 
@@ -20,7 +21,6 @@ function baseCanvas(bg = BG) {
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
-  // Subtle purple haze top-left (same as stats/taste)
   const hazeGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, 220);
   hazeGrad.addColorStop(0, "rgba(120, 60, 220, 0.12)");
   hazeGrad.addColorStop(0.5, "rgba(80, 30, 160, 0.05)");
@@ -30,12 +30,10 @@ function baseCanvas(bg = BG) {
   return { canvas, ctx };
 }
 
-// Draw circular logo at top right — vertically centered with the section label text
 async function drawCardChrome(ctx: any, labelY = 30) {
   try {
     const logo = await loadImage(LOGO_PATH);
     const SIZE = 28;
-    // Center logo vertically with the label (baseline - half cap height ≈ baseline - 8)
     const textCenterY = labelY - 8;
     const X = W - SIZE - 20;
     const Y = textCenterY - SIZE / 2;
@@ -72,7 +70,8 @@ async function drawRoundedImage(
 ): Promise<void> {
   if (url) {
     try {
-      const img = await loadImage(url);
+      const img = await loadImageCached(url);
+      if (!img) throw new Error("image unavailable");
       ctx.save();
       ctx.beginPath();
       ctx.roundRect(x, y, size, size, radius);
@@ -92,7 +91,6 @@ async function drawRoundedImage(
   ctx.fill();
 }
 
-// ── Card 1: Cover ─────────────────────────────────────────────────────────────
 export async function buildCoverCard(
   username: string,
   totalScrobbles: number,
@@ -133,7 +131,6 @@ export async function buildCoverCard(
   return canvas.toBuffer("image/png");
 }
 
-// ── Card 2: Top Artists ───────────────────────────────────────────────────────
 export async function buildArtistsCard(
   username: string,
   artists: { name: string; playcount: number }[],
@@ -191,7 +188,6 @@ export async function buildArtistsCard(
 
   ctx.textAlign = "left";
 
-  // Bottom strip — thin separator then #1 name + plays on same line
   ctx.fillStyle = "#2a2a2a";
   ctx.fillRect(0, 385, W, 1);
 
@@ -202,7 +198,6 @@ export async function buildArtistsCard(
     ctx.fillText(`#1  ${top1.name}`, 40, 420);
     ctx.fillStyle = TEXT_SECONDARY;
     ctx.font = "16px sans-serif";
-    // Plays right-aligned on same visual line
     ctx.textAlign = "right";
     ctx.fillText(
       `${top1.playcount.toLocaleString("en-US")} plays`,
@@ -216,7 +211,6 @@ export async function buildArtistsCard(
   return canvas.toBuffer("image/png");
 }
 
-// ── Card 3: Top Tracks ────────────────────────────────────────────────────────
 export async function buildTracksCard(
   username: string,
   tracks: { name: string; artist: string; playcount: number }[],
@@ -269,7 +263,6 @@ export async function buildTracksCard(
   return canvas.toBuffer("image/png");
 }
 
-// ── Card 4: Taste DNA ─────────────────────────────────────────────────────────
 export async function buildTasteCard(
   username: string,
   genres: { name: string; pct: number }[],
@@ -284,9 +277,8 @@ export async function buildTasteCard(
   const top5 = genres.slice(0, 5);
   const maxPct = top5[0]?.pct ?? 1;
 
-  // Bar layout: label at x=40, bar from x=40 to x=720, pct at x=730
   const BAR_X = 40;
-  const BAR_MAX_W = 680; // 40 to 720
+  const BAR_MAX_W = 680;
   const PCT_X = 730;
 
   for (let i = 0; i < top5.length; i++) {
@@ -301,13 +293,11 @@ export async function buildTasteCard(
       rowY + 14,
     );
 
-    // Bar background
     ctx.fillStyle = ROW_BG_ALT;
     ctx.beginPath();
     ctx.roundRect(BAR_X, rowY + 26, BAR_MAX_W, 8, 4);
     ctx.fill();
 
-    // Bar fill — proportional to maxPct so top genre is always full width
     const barW = Math.max(4, (g.pct / maxPct) * BAR_MAX_W);
     ctx.fillStyle = TEXT_PRIMARY;
     ctx.globalAlpha = 0.85;
@@ -321,7 +311,6 @@ export async function buildTasteCard(
     ctx.fillText(`${g.pct}%`, PCT_X, rowY + 35);
   }
 
-  // YOUR SOUND hero text
   const top3 = top5
     .slice(0, 3)
     .map((g) => g.name.charAt(0).toUpperCase() + g.name.slice(1))
@@ -335,7 +324,6 @@ export async function buildTasteCard(
   ctx.font = "bold 24px sans-serif";
   ctx.fillText(top3, W / 2, 368);
 
-  // Underground/mainstream bar — centered, 300px wide
   const barTotalW = 300;
   const barX = (W - barTotalW) / 2;
   const barY = 410;
@@ -364,7 +352,6 @@ export async function buildTasteCard(
   return canvas.toBuffer("image/png");
 }
 
-// ── Card 5: Stats ─────────────────────────────────────────────────────────────
 export async function buildStatsCard(
   username: string,
   stats: {
