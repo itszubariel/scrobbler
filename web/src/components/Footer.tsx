@@ -37,7 +37,7 @@ export function Footer() {
               <li><Link to="/changelog">changelog</Link></li>
               <li><Link to="/about">about</Link></li>
               <li><Link to="/legal">legal</Link></li>
-              <li><a href="https://app.scrobbler.top" {...external}>web app</a></li>
+              <li><a href="https://app.scrobbler.top" {...external}>web</a></li>
             </ul>
           </div>
           <div>
