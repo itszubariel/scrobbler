@@ -56,7 +56,7 @@ export function Nav() {
     <>
       <header className="nav" role="banner">
         <Link className="nav__mark" to="/" aria-label="scrobbler home">
-          <img src="/assets/images/scrobbler_logo-winter.png" alt="" width={28} height={28} />
+          <img src="/assets/images/scrobbler_logo.png" alt="" width={28} height={28} />
           scrobbler
         </Link>
         <nav className="nav__links" aria-label="Main">
