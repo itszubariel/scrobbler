@@ -364,7 +364,7 @@ export function Demo() {
                 ) : null}
                 {sent ? (
                   <div className="hx-msg hx-msg--in hx-msg--bot" key={`b-${item.id}-${run}`}>
-                    <img src="/assets/images/scrobbler_logo-winter.png" alt="" width={40} height={40} />
+                    <img src="/assets/images/scrobbler_logo.png" alt="" width={40} height={40} />
                     <div>
                       <b>scrobbler</b> <span className="hx-app">APP</span>
                       {phase === "think" ? (
