@@ -50,7 +50,7 @@ export function Community() {
                 height={52}
                 loading="lazy"
                 onError={(e) => {
-                  e.currentTarget.src = "/assets/images/scrobbler_logo-winter.png";
+                  e.currentTarget.src = "/assets/images/scrobbler_logo.png";
                 }}
               />
               <div>
@@ -76,7 +76,7 @@ export function Community() {
                 width={52}
                 height={52}
                 onError={(e) => {
-                  e.currentTarget.src = "/assets/images/scrobbler_logo-winter.png";
+                  e.currentTarget.src = "/assets/images/scrobbler_logo.png";
                 }}
               />
               <div className="hx-dots hx-dots--lg">
