@@ -11,7 +11,7 @@ export function Vinyl({ className = "", logo = false }: { className?: string; lo
           <clipPath id="vl">
             <circle cx="100" cy="100" r="30" />
           </clipPath>
-          <image href="/assets/images/scrobbler_logo-winter.png" x="70" y="70" width="60" height="60" clipPath="url(#vl)" />
+          <image href="/assets/images/scrobbler_logo.png" x="70" y="70" width="60" height="60" clipPath="url(#vl)" />
         </>
       ) : (
         <circle cx="100" cy="100" r="14" className="v-dot" />
