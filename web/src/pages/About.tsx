@@ -5,7 +5,7 @@ import { Wave } from "../components/fx/Wave";
 import { Cta } from "../components/home/Cta";
 import { usePageTitle } from "../hooks/usePageTitle";
 
-const FALLBACK_AVATAR = "/assets/images/scrobbler_logo-winter.png";
+const FALLBACK_AVATAR = "/assets/images/scrobbler_logo.png";
 
 export function About() {
   usePageTitle("about · scrobbler");
