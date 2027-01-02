@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { jumpToTarget, scrollToTarget } from "../lib/scroll";
 
 export function useScrollManager(): void {
   const { pathname, hash, state } = useLocation();
@@ -9,19 +10,18 @@ export function useScrollManager(): void {
       () => {
         if (target) {
           if (target === "top" || document.getElementById(target)) {
-            if (target === "top") window.scrollTo(0, 0);
-            else document.getElementById(target)?.scrollIntoView({ behavior: "instant", block: "start" });
+            jumpToTarget(target);
             return;
           }
         }
         if (hash) {
-          const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-          if (el) {
-            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          const id = decodeURIComponent(hash.slice(1));
+          if (document.getElementById(id)) {
+            scrollToTarget(id);
             return;
           }
         }
-        window.scrollTo(0, 0);
+        jumpToTarget("top");
       },
       target ? 80 : 0,
     );
