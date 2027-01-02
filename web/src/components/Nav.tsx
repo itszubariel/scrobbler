@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useSectionNav } from "../hooks/useSectionNav";
 import { toggleTheme } from "../hooks/useTheme";
+import { holdScroll } from "../lib/scroll";
 import { MenuIcon, MoonIcon, SunIcon } from "./Icons";
 
 const sections = [
@@ -29,6 +30,7 @@ export function Nav() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    holdScroll(open);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
@@ -36,6 +38,7 @@ export function Nav() {
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      holdScroll(false);
     };
   }, [open]);
 
